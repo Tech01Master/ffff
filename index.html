@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Moda Feminina</title>
+  <style>
+    /* Reset e estilo básico */
+   /* ===== ESTILO GERAL ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f9f9f9;
+  color: #222;
+}
+
+/* ===== CABEÇALHO E BANNER ===== */
+header {
+  width: 100%;
+}
+
+.banner {
+  position: relative;
+}
+
+.banner {
+  width: 100%;
+  height: 310px;
+  background: #F70295; /* fundo rosa */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.banner img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
+.instagram-link {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.85);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #000;
+  text-decoration: none;
+}
+
+.instagram-link img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== BUSCA E FILTROS SUPERIOR ===== */
+.filtros {
+  display: flex;
+  gap: 12px;
+  margin: 15px 0 25px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.filtros input[type=text] {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.filtros select,
+.filtros button {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.filtros select:hover,
+.filtros button:hover {
+  background: #2f6ee1;
+  color: white;
+  border-color: #2f6ee1;
+}
+
+/* ===== LAYOUT PRINCIPAL ===== */
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 0 20px 30px;
+  align-items: flex-start;
+}
+
+/* ===== PRODUTOS ===== */
+.produtos {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.produto {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.produto img {
+  width: 100%;
+  max-height: 130px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  background: #eee;
+  cursor: pointer;
+}
+
+.produto .nome {
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.produto .categoria {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.produto .marca {
+  font-size: 0.85rem;
+  color: #444;
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+.produto .preco {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.produto button {
+  padding: 8px;
+  border: none;
+  background-color: #2f6ee1;
+  color: white;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+
+.produto button:hover {
+  background-color: #254bb5;
+}
+
+/* ===== PAINEL LATERAL ===== */
+.painel-lateral {
+  width: 260px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 20px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 15px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  box-shadow: 0 0 8px rgba(0,0,0,0.08);
+}
+
+.painel-lateral h2,
+.painel-lateral h3 {
+  margin-bottom: 10px;
+  font-weight: 700;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+
+.painel-lateral label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.painel-lateral select,
+.painel-lateral input,
+.painel-lateral button {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 8px 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.painel-lateral select:hover,
+.painel-lateral button:hover {
+  background: #2f6ee1;
+  color: white;
+  border-color: #2f6ee1;
+}
+
+/* ===== CARRINHO ===== */
+#cartItems {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart-item {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f9f9f9;
+}
+
+.cart-item .remove-btn {
+  background-color: #2f6ee1;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.finalizar-btn {
+  background-color: #254bb5;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+  .container {
+    flex-direction: row; /* continua lado a lado */
+    align-items: flex-start;
+  }
+
+  .produtos {
+    width: 65%;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .painel-lateral {
+    width: 35%;
+    position: sticky;
+    top: 10px;
+  }
+
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="banner">
+    <img src="banner01.jpg" alt="banner"/>
+    <a class="instagram-link" href="https://www.instagram.com/kauana_poletti?igsh=MXJkYnVjZ3JiNDk0aQ==" target="_blank">
+      <img src="instaft.avif" alt="Instagram">
+      @Instagram da loja
+    </a>
+  </div>
+</header>
+
+</header>
+
+<div class="filtros">
+  <input type="text" id="searchInput" placeholder="Procure por modelo, ou marca" />
+</div>
+
+<div class="container">
+  <!-- PRODUTOS -->
+  <div class="produtos" id="produtos">
+    <!-- Produtos serão renderizados aqui -->
+  </div>
+  
+  <!-- PAINEL LATERAL ÚNICO -->
+ <aside class="painel-lateral">
+
+  <!-- Filtro por tamanho -->
+  <label for="tamanhoSelect">Filtrar por tamanho:</label>
+  <select id="tamanhoSelect">
+    <option value="todos">Todos os tamanhos</option>
+    <option value="35/36">35/36</option>
+    <option value="37/38">37/38</option>
+    <option value="39/40">39/40</option>
+    <option value="41/42">41/42</option>
+  </select>
+
+  <!-- Filtro de marca -->
+  <label for="marcaSelect">Filtrar marca</label>
+  <select id="marcaSelect">
+    <option value="todas">Todas as marcas</option>
+    <option value="havaiana farm">chinelo Farm</option>
+    <option value="Tenis Adidas">Tenis Adidas</option>
+    <option value="Tenis Nike">Tenis Nike</option>
+    <option value="Tenis Puma">Tenis Puma</option>
+  </select>
+
+  <!-- Carrinho -->
+  <h2>Carrinho</h2>
+  <div id="cartItems"></div>
+
+  <!-- Total -->
+  <div class="total">
+    <span>Total:</span>
+    <span id="totalCompra">R$ 0,00</span>
+  </div>
+
+  <button class="finalizar-btn">Finalizar compra</button>
+
+  <!-- Observação -->
+  <div class="busca-rapida">
+    Clique em um item para adicionar ao carrinho.<br>
+    <strong>Obs:</strong> escolha sua cor de preferência.
+  </div>
+
+</aside>
+
+</div>
+
+<script>
+
+  // Agora com campo brand para cada produto
+  const products = [
+  // havaina famme
+ {
+  id: 1,
+  name: 'Chinelo Farm S.A montro',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'famme.jpg',
+  description: 'Chinelo feminino Havaiana Farm, confortável e resistente, ideal para o dia a dia.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+
+{
+  id: 2,
+  name: 'Chinelo Farm m. s.poderosa',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo.jpeg',
+  description:  'Chinelo Farm leve e prático, perfeito para quem busca conforto sem abrir mão do estilo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO                                    
+}, 
+
+{                                        
+id: 3,
+  name: 'Chinelo Farm branco com detalhe rosa',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo1.jpeg',
+  description:  'Chinelo Farm com acabamento macio, proporcionando bem-estar em cada passo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO               
+}, 
+
+{                                        
+id: 4,
+  name: 'Chinelo Farm hello kitty',
+  category: 'Chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo2.jpeg',
+  description:  'Chinelo Farm versátil, combina com looks casuais e momentos de descanso.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO               
+},                                    
+
+{   
+
+id: 5,
+  name: 'Chinelo Farm. gatinha',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo3.jpeg',
+  description:  'Chinelo Farm resistente, desenvolvido para uso diário com alta durabilidade.',
+
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO                                   
+},
+
+{
+  id: 6,
+ name: 'Chinelo Farm concha',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo4.jpeg',
+  description:  'Chinelo Farm com solado anatômico, garantindo maior conforto ao caminhar.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+},
+
+{
+
+  id: 7,
+  name: 'Chinelo Farm arara',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo5.jpeg',
+  description:  'Chinelo Farm elegante e funcional, ideal para dias quentes.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+},
+
+{
+
+  id: 8,
+ name: 'Chinelo Farm tropical safari',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo6.jpeg',
+  description:  'Chinelo Farm com design simples e sofisticado, fácil de combinar.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+},
+
+{
+  id: 9,
+ name: 'Chinelo Farm dourado com brilho',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo7.jpeg',
+  description:  'Chinelo Farm confortável, perfeito para uso em casa ou passeios rápidos.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+},
+
+
+{
+  id: 10,
+  name: 'Chinelo Farm prata com brilho',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo8.jpeg',
+  description:  'Chinelo Farm com material de qualidade, oferecendo leveza e segurança.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+},
+{
+  id: 11,
+  name: 'Chinelo Farm Brasil',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo9.jpeg',
+  description:  'Chinelo Farm moderno, pensado para quem valoriza praticidade.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+},
+{
+  id: 12,
+  name: 'Chinelo Farm floral',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo10.jpeg',
+  description:  'Chinelo Farm com formato anatômico, reduzindo o cansaço dos pés.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+
+},
+{
+  id: 13,
+  name: 'Chinelo Farm tropical safari',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo11.jpeg',
+  description:  'Chinelo Farm ideal para o verão, fresco e agradável ao uso.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+
+},
+
+{
+   id: 14,
+  name: 'Chinelo Farm gatinha',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelos30.jpeg',
+  description:  'Chinelo Farm com visual clean, ótimo para qualquer ocasião casual.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+
+},
+
+{
+   id: 15,
+ name: 'Chinelo Farm amazonia',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo29.jpeg',
+  description:  'Chinelo Farm confortável e estiloso, excelente escolha para o dia a dia.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+
+},
+{
+  id: 16,
+ name: 'Chinelo Farm escuro com olho',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo14.jpeg',
+  description:  'Chinelo Farm com solado antiderrapante, mais segurança ao caminhar.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+
+},
+{
+  id: 17,
+  name: 'Chinelo Farm da vaquinha',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo15.jpeg',
+  description:  'Chinelo Farm prático e leve, fácil de calçar e muito confortável.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO  
+
+
+},
+
+{
+  id: 18,
+  name: 'Chinelo Farm branco com olho',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo16.jpeg',
+  description:  'Chinelo Farm desenvolvido para proporcionar conforto prolongado.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+
+},
+
+
+{      
+   id: 19,
+  name: 'Chinelo Farm Stitch',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo17.jpeg',
+  description:  'Chinelo Farm com toque macio, garantindo sensação agradável aos pés.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+
+ },
+
+{      
+   id: 20,
+ name: 'Chinelo Farm borboleta',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo18.jpeg',
+  description:  'Chinelo Farm básico e funcional, indispensável no guarda-roupa.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+ },
+
+ {
+  id: 21,
+  name: 'Chinelo Farm aurora floral',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo19.jpeg',
+  description:  'Chinelo Farm resistente ao uso diário, mantendo o conforto por mais tempo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{   
+ id: 22,
+  name: 'Chinelo Farm branco com flor',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo28.jpeg',
+  description:  'Chinelo Farm ideal para momentos de lazer e descanso.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+ },
+ 
+{  
+ id: 23,
+  name: 'Chinelo Farm minnie mouse',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo21.jpeg',
+  description:  'Chinelo Farm com design atual, perfeito para quem gosta de simplicidade.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{ 
+ id: 24,
+  name: 'Chinelo Farm pop disney',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo22.jpeg',
+  description:  'Chinelo Farm confortável, ótimo para acompanhar a rotina.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{
+ id: 25,
+   name: 'Chinelo Farm urso com unicornio',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo23.jpeg',
+  description:  'Chinelo Farm com acabamento de qualidade, unindo beleza e durabilidade.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+
+{
+  id: 26,
+  name: 'Chinelo Farm Charm Kitty',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo24.jpeg',
+  description:  'Chinelo Farm leve e confortável, ideal para dias corridos.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{
+  id: 27,
+  name: 'Chinelo Farm borboleta',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.60,
+  stock: 10,
+  img: 'chinelo25.jpeg',
+  description:  'Chinelo Farm casual, combina com diversos estilos.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{
+  id: 28,
+  name: 'Chinelo Farm com olho azul',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo26.jpeg',
+  description:  'Chinelo Farm anatômico, pensado para o bem-estar dos pés.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{ 
+  id: 29,
+  name: 'Chinelo Farm arara azul',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo27.jpeg',
+  description:  'Chinelo Farm prático e confortável, ideal para todas as idades.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+
+  
+ {
+  id: 30,
+  name: 'Chinelo Farm branco com arara',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo45.jpeg',
+  description:  'Chinelo Farm essencial, conforto e simplicidade em um único produto.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+
+
+  {
+  id: 31,
+  name: 'Chinelo Farm com circulo rosa',
+  category: 'chinelo ',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo31.jpeg',
+  description:  'Ideal para quem busca bem-estar sem abrir mão do estilo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+ {
+  id: 32,
+  name: 'Chinelo Farm Universo Místico',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo32.jpeg',
+  description:  'Ajuste confortável e pisada macia que fazem a diferença.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+
+ {
+  id: 33,
+  name: 'Chinelo Farm branco com arara',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo33.jpeg',
+  description:  'Um chinelo que você sente o conforto logo ao calçar.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+
+  {
+  id: 34,
+  name: 'Chinelo Farm aurora tropical',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo34.jpeg',
+  description:  'Simplicidade, conforto e praticidade em um só produto.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 35,
+  name: 'Chinelo Farm  ursinho rosa',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo35.jpeg',
+  description:  'Perfeita para momentos de lazer, descanso e uso diário.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+ {
+  id: 36,
+  name: 'Chinelo Farm brano com detalhe azul',
+  category: 'chinelo ',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo36.jpeg',
+  description:  'Visual moderno com conforto garantido.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+ {
+  id: 37,
+   name: 'Chinelo Farm Olhar Sagrado',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo37.jpeg',
+  description:  'Feita para quem valoriza conforto acima de tudo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 38,
+  name: 'Chinelo Farm Amor & Proteção',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo38.jpeg',
+  description:  'Conforto real para quem passa o dia em movimento.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+ {
+  id: 39,
+  name: 'Chinelo Farm com circulo rosa',
+  category: 'chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo39.jpeg',
+  description:  'Leve, confortável e com ajuste seguro para acompanhar você em qualquer momento.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 40,
+   name: 'Chinelo Farm rosa do brazil ',
+  category: 'Chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo40.jpeg',
+  description:  'Design funcional pensado no bem-estar dos seus pés.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+ {
+  id: 41,
+   name: 'Chinelo Farm Noite Encantada',
+  category: 'Chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo41.jpeg',
+  description:  'O chinelo Farm ideal para usar todos os dias.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{
+  id: 42,
+  name: 'Chinelo Farm Daisy Charm',
+  category: 'Chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo42.jpeg',
+  description:  'Conforto que dura o dia inteiro, sem incômodos.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{ 
+   id: 43,
+  name: 'Chinelo Farm Golden Bloom',
+  category: 'Chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo43.jpeg',
+  description:  'Um passo a mais em conforto e praticidade.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{   
+ id: 44,
+  name: 'Chinelo Farm Mystic Paisley',
+  category: 'Chinelo',
+  brand: 'Havaiana Farm',
+  price: 45.00,
+  stock: 10,
+  img: 'chinelo44.jpeg',
+  description:  'Conforto leve e imediato para acompanhar sua rotina.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 45,
+  name: 'tenis',
+  category: 'tenis feminino',
+  brand: 'Tenis Nike Pink Aura',
+  price: 130.00,
+  stock: 10,
+  img: 'tenis1.jpeg',
+  description:  'Conforto e estilo em cada passo. Com o Nike nos pés, você vai mais longe — e com muito mais atitude.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 46,
+  name: 'tenis',
+  category: ' Tenis feminino',
+  brand: 'Tenis Nike branco e vinho',
+  price: 140.00,
+  stock: 10,
+  img: 'tenis2.jpeg',
+  description:  'Leve, moderno e poderoso. O tênis perfeito para quem quer performance sem abrir mão do estilo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+ {
+  id: 47,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Adidas branco azul e preto',
+  price: 145.00,
+  stock: 10,
+  img: 'tenis3.jpeg',
+  description:  'Leve, moderno e confortável. Um Adidas feito para acompanhar seu ritmo todos os dias.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+  {
+  id: 49,
+  name: 'tenis',
+  category: ' Tenis feminino',
+  brand: 'Tenis Adidas branco e azul',
+  price: 150.00,
+  stock: 10,
+  img: 'tenis4.jpeg',
+  description:  'Design esportivo que nunca sai de moda. Com Adidas nos pés, seu estilo vai mais longe.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+ {
+  id: 49,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Adidas branco e preto',
+  price: 150.00,
+  stock: 10,
+  img: 'tenis5.jpeg',
+  description:  'Conforto que você sente no primeiro passo. Adidas combina tecnologia e estilo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+ {
+  id: 50,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike branco e cinza',
+  price: 150.00,
+  stock: 10,
+  img: 'tenis6.jpeg',
+  description:  'Feito para quem não para. Nike combina tecnologia e design para elevar seu dia a outro nível.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 51,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: ' Tenis Nike branco e amarelo com detalhes cinza',
+  price: 125.00,
+  stock: 10,
+  img: 'tenis.jpeg',
+  description:  'Mais que um tênis, uma experiência. Pise com confiança e sinta o verdadeiro conforto Nike.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+
+{
+  id: 52,
+ name: 'Tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike branco e marrom',
+  price: 145.00,
+  stock: 10,
+  img: 'tenis8.jpeg',
+  description:  'Seu próximo passo começa aqui. Nike: leveza, resistência e muito estilo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+                                                                      
+},
+
+{
+  id: 53,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike branco e caramelo',
+  price: 120.00,
+  stock: 10,
+  img: 'tenis9.jpeg',
+  description:  'Treino, caminhada ou dia a dia. Nike entrega conforto que acompanha seu ritmo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO                                                               
+},
+
+  {
+  id: 54,
+  name: 'tenis ',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike Urban Force',
+  price: 130.00,
+  stock: 10,
+  img: 'tenis10.jpeg',
+  description:  'Estilo que chama atenção. Com Nike nos pés, cada passo vira destaque.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+
+},
+
+ {
+  id: 55,
+   name: 'tenis',
+  category: 'tenis feminino',
+  brand: 'Tenis Adidas branco e preto na sola',
+  price: 130.00,
+  stock: 10,
+  img: 'tenis11.jpeg',
+  description:  'Perfeito para treino ou dia a dia. Adidas entrega qualidade que você percebe.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+
+},
+
+  {
+  id: 56,
+  name: 'tenis ',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike branco e preto',
+  price: 130.00,
+  stock: 10,
+  img: 'tenis12.jpeg',
+  description:  'DTecnologia e conforto unidos. Descubra o poder de caminhar com Nike.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+
+},
+
+  {
+  id: 57,
+   name: 'tenis ',
+  category: 'Tenis feminino',
+  brand: 'Tenis Adidas branco e cinza',
+  price: 130.00,
+  stock: 10,
+  img: 'tenis13.jpeg',
+  description:  'Seu novo tênis favorito chegou. Adidas traz conforto, leveza e muito estilo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+
+},
+
+  {
+  id: 58,
+  name: 'tenis ',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike branco e rosa',
+  price: 129.00,
+  stock: 10,
+  img: 'tenis14.jpeg',
+  description:  'Simples, bonito e extremamente confortável. O tipo de tênis que você não vai querer tirar do pé.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+
+},
+
+  {
+  id: 59,
+   name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Adidas azul e branco',
+  price: 130.00,
+  stock: 10,
+  img: 'tenis15.jpeg',
+  description:  'Mais confiança em cada passo. Adidas foi feito para quem gosta de se movimentar.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+
+},
+
+{
+  id: 60,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike Black Force',
+  price: 140.00,
+  stock: 10,
+  img: 'tenis16.jpeg',
+  description:  'Performance e design icônico. Nike foi feito para quem quer ir além.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+{
+  id: 61,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Adidas rosa e branco',
+  price: 140.00,
+  stock: 10,
+  img: 'tenis17.jpeg',
+  description:  'Um clássico que nunca decepciona. Adidas une design icônico e conforto.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 62,
+   name: 'tenis ',
+  category: 'Tenis feminino',
+  brand: 'Tenis Adidas branco com azul e detalhes roxo',
+  price: 140.00,
+  stock: 10,
+  img: 'tenis18.jpeg',
+  description:  'Versátil e moderno. Um Adidas que combina com qualquer look.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 63,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Adidas branco e verde',
+  price: 140.00,
+  stock: 10,
+  img: 'tenis19.jpeg',
+  description:  'Leveza e resistência no mesmo tênis. Adidas pensado para durar.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 64,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Puma branco',
+  price: 145.00,
+  stock: 10,
+  img: 'tenis20.jpeg',
+  description:  'Estilo marcante e conforto incomparável. Com Puma nos pés, cada passo mostra sua atitude.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 65,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike branco e azul',
+  price: 190.00,
+  stock: 10,
+  img: 'tenis21.jpeg',
+  description:  'Pise leve, caminhe longe. Nike transforma qualquer trajeto em conforto.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 66,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Adidas branco e vinho',
+  price: 145.00,
+  stock: 10,
+  img: 'tenis22.jpeg',
+  description:  'O toque esportivo que faltava no seu visual. Adidas transforma qualquer caminhada.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  name: 'tenis',
+  category: 'tenis feminino',
+  brand: 'Tenis Puma branco e preto',
+  price: 175.00,
+  stock: 10,
+  img: 'tenis23.jpeg',
+  description:  'Leve, moderno e cheio de personalidade. O tênis Puma perfeito para quem gosta de se destacar.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 68,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike Aura Gold ',
+  price: 170.00,
+  stock: 10,
+  img: 'tenis24.jpeg',
+  description:  'Design moderno, conforto imediato. Coloque Nike e sinta a diferença.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 69,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Puma branco e preto',
+  price: 175.00,
+  stock: 10,
+  img: 'tenis25.jpeg',
+  description:  'Conforto para o dia inteiro. Puma combina design esportivo com qualidade que você sente.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  {
+  id: 70,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike branco e marrom',
+  price: 146.00,
+  stock: 10,
+  img: 'tenis27.jpeg',
+  description:  'Para quem vive em movimento. Nike acompanha seu ritmo sem perder o estilo.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+  
+ {
+  id: 71,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike branco',
+  price: 150.00,
+  stock: 10,
+  img: 'tenis28.jpeg',
+  description:  'O tênis que combina com tudo. Nike: conforto e atitude no seu dia a dia.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+
+ {
+  id: 72,
+  name: 'tenis',
+  category: 'Tenis feminino',
+  brand: 'Tenis Nike Desert Flow',
+  price: 170.00,
+  stock: 10,
+  img: 'tenis29.jpeg',
+  description:  'Mais energia em cada passo. Com Nike, caminhar fica muito mais leve.',
+  sizes: ['35/36', '37/38', '39/40', '41/42'] // <<< ADICIONADO
+},
+  ]
+let filteredProducts = [...products];
+let carrinho = [];
+
+// =========================
+// Renderizar os produtos na tela
+function renderizarProdutos(lista) {
+  const container = document.getElementById('produtos');
+  container.innerHTML = '';
+
+  if (lista.length === 0) {
+    container.innerHTML = '<p>Nenhum produto encontrado.</p>';
+    return;
+  }
+
+  lista.forEach(p => {
+    const div = document.createElement('div');
+    div.classList.add('produto');
+
+    div.innerHTML = `
+      <img src="${p.img}" alt="${p.name}" title="${p.name}" data-id="${p.id}" />
+      <div class="nome">${p.name}</div>
+      <div class="categoria">${p.category}</div>
+      <div class="marca">${p.brand}</div>
+      <div class="preco">R$ ${p.price.toFixed(2).replace('.', ',')}</div>
+      <button data-id="${p.id}">Adicionar ao carrinho</button>
+    `;
+
+    // Clique na imagem para mostrar o modal
+    div.querySelector('img').addEventListener('click', () => {
+      mostrarDetalhesProduto(p);
+    });
+
+    // Clique no botão para abrir o modal também
+    div.querySelector('button').addEventListener('click', () => {
+      mostrarDetalhesProduto(p);
+    });
+
+    container.appendChild(div);
+  });
+}
+
+// =========================
+// Mostrar detalhes do produto com select de tamanho
+function mostrarDetalhesProduto(produto) {
+  let selectTamanhoHtml = '';
+  if (produto.sizes && produto.sizes.length > 0) {
+    selectTamanhoHtml = `
+      <label for="tamanhoSelectModal"><strong>Escolha o tamanho:</strong></label>
+      <select id="tamanhoSelectModal" style="margin-bottom:10px; width:100%; padding:5px;">
+        <option value="">Selecione...</option>
+        ${produto.sizes.map(t => `<option value="${t}">${t}</option>`).join('')}
+      </select>
+    `;
+  }
+
+  const modalHtml = `
+  <div id="modal-overlay" style="
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 10px;
+    box-sizing: border-box;
+    animation: fadeIn 0.2s ease;
+  ">
+    <div style="
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 400px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      animation: zoomIn 0.25s ease;
+      -webkit-overflow-scrolling: touch;
+    ">
+      <h2 style="margin-bottom: 10px;">${produto.name}</h2>
+      <img src="${produto.img}" alt="${produto.name}" style="width: 100%; border-radius: 6px; margin-bottom: 10px;" />
+      <p><strong>Categoria:</strong> ${produto.category}</p>
+      <p><strong>Marca:</strong> ${produto.brand}</p>
+      <p><strong>Preço:</strong> R$ ${produto.price.toFixed(2).replace('.', ',')}</p>
+
+      ${selectTamanhoHtml}
+
+      <div style="display:flex; justify-content:space-between; gap:10px; margin-bottom:15px;">
+        <button id="fecharModal" style="flex:1; padding:10px; background:#2f6ee1; color:white; border:none; border-radius:6px; cursor:pointer;">Fechar</button>
+        <button id="btnAdicionarCarrinho" style="flex:1; padding:10px; background:#28a745; color:white; border:none; border-radius:6px; cursor:pointer;">Adicionar</button>
+      </div>
+
+      <p id="modalDescricao" style="margin-top:5px;"><strong>Descrição:</strong> ${produto.description}</p>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  </style>
+  `;
+
+  // Criar e adicionar o modal
+  const modalDiv = document.createElement('div');
+  modalDiv.innerHTML = modalHtml;
+  document.body.appendChild(modalDiv);
+
+  // Fechar modal
+  modalDiv.querySelector('#fecharModal').addEventListener('click', () => {
+    document.body.removeChild(modalDiv);
+  });
+
+  // Adicionar ao carrinho com tamanho selecionado
+  modalDiv.querySelector('#btnAdicionarCarrinho').addEventListener('click', () => {
+    const tamanhoSelecionado = modalDiv.querySelector('#tamanhoSelectModal')?.value || '';
+    if (produto.sizes && produto.sizes.length > 0 && !tamanhoSelecionado) {
+      alert('Por favor, selecione um tamanho!');
+      return;
+    }
+    adicionarAoCarrinho(produto.id, tamanhoSelecionado);
+    document.body.removeChild(modalDiv);
+  });
+}
+
+// =========================
+// Adicionar ao carrinho
+function adicionarAoCarrinho(id, tamanhoSelecionado = '') {
+  const produto = products.find(p => p.id === id);
+  if (!produto) return;
+
+  const itemNoCarrinho = carrinho.find(item => item.id === id && item.tamanho === tamanhoSelecionado);
+
+  if (itemNoCarrinho) {
+    itemNoCarrinho.quantidade++;
+  } else {
+    carrinho.push({ ...produto, quantidade: 1, tamanho: tamanhoSelecionado });
+  }
+
+  atualizarCarrinho();
+}
+
+// =========================
+// Atualizar carrinho
+function atualizarCarrinho() {
+  const cartItems = document.getElementById('cartItems');
+  const totalElem = document.getElementById('totalCompra');
+  cartItems.innerHTML = '';
+
+  if (carrinho.length === 0) {
+    cartItems.innerHTML = '<p>O carrinho está vazio.</p>';
+    totalElem.textContent = 'R$ 0,00';
+    return;
+  }
+
+  let total = 0;
+
+  carrinho.forEach(item => {
+    const subtotal = item.price * item.quantidade;
+    total += subtotal;
+
+    const div = document.createElement('div');
+    div.style.borderBottom = '1px solid #ccc';
+    div.style.marginBottom = '5px';
+    div.style.paddingBottom = '5px';
+
+    div.innerHTML = `
+      <div><strong>${item.name}</strong></div>
+      <div>Preço: R$ ${item.price.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+      <div><strong>Tamanho:</strong> ${item.tamanho || 'Não informado'}</div>
+
+      <div>
+        <label><strong>Quantidade:</strong></label>
+        <div style="display:flex; align-items:center; gap:5px; margin-top:2px;">
+          <span class="qtd">${item.quantidade}</span>
+        </div>
+      </div>
+
+      <div style="font-size:12px; color:red;">*Produto meramente ilustrativo</div>
+      <button class="remover-btn">Remover</button>
+    `;
+
+    div.querySelector('.remover-btn').addEventListener('click', () => {
+      carrinho = carrinho.filter(i => !(i.id === item.id && i.tamanho === item.tamanho));
+      atualizarCarrinho();
+    });
+
+    cartItems.appendChild(div);
+  });
+
+  totalElem.textContent = `R$ ${total.toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })}`;
+}
+
+// =========================
+function filtrarProdutos() {
+  const buscaInput = document.getElementById('searchInput');
+  const tamanhoSelect = document.getElementById('tamanhoSelect');
+  const marcaSelect = document.getElementById('marcaSelect');
+
+  const busca = buscaInput ? buscaInput.value.toLowerCase() : '';
+  const tamanho = tamanhoSelect ? tamanhoSelect.value : 'todos';
+  const marca = marcaSelect ? marcaSelect.value.toLowerCase() : 'todas';
+
+  const filteredProducts = products.filter(p => {
+    const buscaMatch =
+      p.name.toLowerCase().includes(busca) ||
+      p.brand.toLowerCase().includes(busca);
+
+    const tamanhoMatch =
+      tamanho === 'todos' ||
+      (Array.isArray(p.sizes) && p.sizes.includes(tamanho));
+
+    const marcaMatch =
+      marca === 'todas' ||
+      p.brand.toLowerCase().includes(marca);
+
+    return buscaMatch && tamanhoMatch && marcaMatch;
+  });
+
+  renderizarProdutos(filteredProducts);
+}
+
+
+
+
+// Finalizar compra
+document.querySelector('.finalizar-btn').addEventListener('click', () => {
+  if (carrinho.length === 0) {
+    alert('Seu carrinho está vazio no momento 🛒\n\nQue tal explorar nossos produtos incríveis e montar sua seleção perfeita?\nEstamos aqui pra te ajudar a encontrar o que combina com você!');
+    return;
+  }
+
+  let mensagem = "Olá! Gostaria de finalizar a compra dos seguintes produtos:\n\n";
+  let total = 0;
+
+  carrinho.forEach(item => {
+    const tamanhoTexto = item.tamanho ? ` — Tamanho: ${item.tamanho}` : '';
+    const subtotal = item.price;
+    mensagem += `• ${item.name}${tamanhoTexto} — R$${subtotal.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2})}\n`;
+    total += subtotal;
+  });
+  mensagem += `\nTotal: R$${total.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2})}\nForma de pagamento: Pix ou cartão em 12x Sem Juros\nFrete: A combinar`;
+
+  const numero = "5514998267911";
+  const isMobile = /iPhone|Android/i.test(navigator.userAgent);
+
+  if (isMobile) {
+    const link = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+    alert('Você será redirecionado para o WhatsApp para finalizar a compra!');
+    window.open(link, '_blank');
+  } else {
+    const whatsappDesktop = `whatsapp://send?phone=${numero}&text=${encodeURIComponent(mensagem)}`;
+    window.location.href = whatsappDesktop;
+
+    setTimeout(() => {
+      const linkWeb = `https://web.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(mensagem)}`;
+      window.open(linkWeb, '_blank');
+    }, 1000);
+
+    navigator.clipboard.writeText(mensagem).catch(() => {});
+  }
+});
+
+// Inicializa
+renderizarProdutos(products);
+atualizarCarrinho();
+
+
+document.getElementById('searchInput')
+  ?.addEventListener('input', filtrarProdutos);
+
+document.getElementById('tamanhoSelect')
+  ?.addEventListener('change', filtrarProdutos);
+
+document.getElementById('marcaSelect')
+  ?.addEventListener('change', filtrarProdutos);
+
+</script>
+<script>
+ const products = [
+  {
+    id: 7,
+    name: 'Redmi A5 128GB 4Ram Preto',
+    category: 'celular',
+    brand: 'Xiaomi',
+    price: 625,
+    description: 'Smartphone Xiaomi Redmi A5 com 128GB de armazenamento, 4GB RAM, câmera traseira de 12MP e bateria duradoura.'
+  },
+  // outros produtos...
+];
+</script>
+  <footer style="background:#f1f1f1; padding:20px; display:flex; flex-wrap:wrap; justify-content:space-between; border-top:1px solid #ccc;">
+
+  <!-- Calcular Frete -->
+  <div style="flex:1; min-width:250px; margin:10px;">
+    <h3>Calcule seu Frete</h3>
+    <input type="text" id="cepRodape" placeholder="Digite seu CEP" style="width:100%; padding:5px; margin-bottom:10px; border:1px solid #aaa; border-radius:4px;">
+    <button id="btnFreteRodape" style="padding:5px 10px; background:#007bff; color:white; border:none; border-radius:4px; cursor:pointer;">Calcular</button>
+    <p id="resultadoFreteRodape" style="margin-top:10px; font-weight:bold;"></p>
+  </div>
+
+  <!-- Formas de Pagamento -->
+  <div style="flex:1; min-width:250px; margin:10px;">
+    <h3>Formas de Pagamento</h3>
+    <ul style="list-style:none; padding:0; margin-bottom:10px;">
+      <li>Cartão de Crédito em <strong>3 Vezes sem juros</strong></li>
+      <li> no Pix  tem um desconto de 5%</li>
+    </ul>
+  </div>
+
+  <!-- Dados da Loja -->
+  <div style="flex:1; min-width:250px; margin:10px;">
+    <h3>Dados da Loja</h3>
+    <p><strong>WhatsApp: (14) 99826-7911</strong></p>
+    <p><strong> KC Use calizario</strong></p>
+
+<section class="clientes">
+  <h2>Quem já comprou recomenda ⭐</h2>
+
+  <div class="clientes-container">
+
+    <div class="cliente-card">
+      <img src="opiniao..jpeg" alt="opiniao">
+      <p>"Chinelo muito confortável, uso todo dia!"</p>
+      <span>Pedro ⭐⭐⭐⭐⭐</span>
+    </div>
+
+    <div class="cliente-card">
+      <img src="opiniao2.jpeg" alt="Cliente">
+      <p>"Chegou rápido e qualidade top."</p>
+      <span>Juliana ⭐⭐⭐⭐⭐</span>
+    </div>
+
+    <div class="cliente-card">
+      <img src="opiniao3.jpeg" alt="Cliente">
+      <p>"Muito bonito, igual da foto."</p>
+      <span>Carlos ⭐⭐⭐⭐⭐</span>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.clientes {
+  padding: 50px 20px;
+  background: #f8f8f8;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.clientes h2 {
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+.clientes-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cliente-card {
+  background: #fff;
+  padding: 20px;
+  width: 250px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.cliente-card:hover {
+  transform: translateY(-5px);
+}
+
+.cliente-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.cliente-card p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.cliente-card span {
+  font-weight: bold;
+}
+</style>
+
+    <p>&copy; obrigado por visitar meu site, Compre sempre!!!</p>
+  </div>
+</footer>
+<script>
+// Calcular frete simples por CEP + buscar endereço via BrasilAPI
+document.getElementById('btnFreteRodape').addEventListener('click', function () {
+  const cep = document.getElementById('cepRodape').value.replace(/\D/g, '');
+  const resultado = document.getElementById('resultadoFreteRodape');
+
+  if (cep.length !== 8) {
+    resultado.textContent = "Digite um CEP válido.";
+    return;
+  }
+
+  fetch(`https://brasilapi.com.br/api/cep/v1/${cep}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.errors) {
+        resultado.textContent ="CEP inválido ou não encontrado.";
+        return;
+      }
+
+      const rua = data.street || "Rua não informada";
+      const bairro = data.neighborhood || "Bairro não informado";
+      const cidade = data.city || "Cidade não informada";
+      const estado = data.state;
+
+      const faixaCepPorEstado = [
+        { uf: "SP", frete: 20.00 },
+        { uf: "RJ", frete: 25.00 },
+        { uf: "ES", frete: 25.00 },
+        { uf: "MG", frete: 25.00 },
+        { uf: "BA", frete: 35.00 },
+        { uf: "SE", frete: 35.00 },
+        { uf: "PE", frete: 35.00 },
+        { uf: "AL", frete: 35.00 },
+        { uf: "PB", frete: 35.00 },
+        { uf: "RN", frete: 35.00 },
+        { uf: "CE", frete: 35.00 },
+        { uf: "PI", frete: 35.00 },
+        { uf: "MA", frete: 35.00 },
+        { uf: "PA", frete: 35.00 },
+        { uf: "AP", frete: 35.00 },
+        { uf: "AM", frete: 35.00 },
+        { uf: "RR", frete: 35.00 },
+        { uf: "AC", frete: 35.00 },
+        { uf: "DF", frete: 30.00 },
+        { uf: "GO", frete: 30.00 },
+        { uf: "RO", frete: 35.00 },
+        { uf: "TO", frete: 35.00 },
+        { uf: "MT", frete: 35.00 },
+        { uf: "MS", frete: 35.00 },
+        { uf: "PR", frete: 25.00 },
+        { uf: "SC", frete: 25.00 },
+        { uf: "RS", frete: 25.00 }
+      ];
+
+      const faixa = faixaCepPorEstado.find(f => f.uf === estado);
+
+      if (faixa) {
+        resultado.textContent = `📍 ${rua}, ${bairro}, CEP ${cep}, ${cidade} - ${estado} — Frete para o estado de ${estado}: R$ ${faixa.frete.toFixed(2)}`;
+      } else {
+        resultado.textContent = "CEP fora da área de entrega.";
+      }
+    })
+    .catch(() => {
+      resultado.textContent = "Erro ao buscar o endereço.";
+    });
+});
+
+
+</script>
+</body>
+</html> **
